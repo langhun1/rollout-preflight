@@ -2,6 +2,32 @@
 
 Review what a Flagsmith release would change before approving it. Supply a small contract of synthetic users and expected flag states. The CLI evaluates the same contract against two Flagsmith environments and shows the exact user profiles that would block the release.
 
+## Flagsmith rollout pilot | USD 490
+
+Launching a feature for trial accounts while keeping anonymous visitors and subscribers unchanged? We can turn that release rule into a repeatable CI check.
+
+[Request a pilot quote](https://github.com/langhun1/rollout-preflight/issues/new?title=Pilot%20inquiry&body=CI%20provider%3A%20%0AApproximate%20flag%20count%3A%20%0ASynthetic%20rollout%20example%3A%20) with your CI provider, flag count and a fictional example. Issues are public. Keep credentials, company data and customer details private.
+
+The proposed fixed price covers one repository, up to three flags, up to five synthetic profiles per flag, one CI configuration, a handoff guide and one revision. Acceptance includes a passing fixture, a deliberately incorrect rollout that blocks CI and a run inside your environment using your own secrets. You run the live check. We never need your keys. AI-assisted development. Scope, timing and payment require separate agreement before work begins.
+
+## Try the CI check
+
+Run on Node 22+ from the repository root. The tests run offline after installation.
+
+```sh
+npm ci
+node --test gate.test.mjs
+```
+
+The SDK test detects an accidental anonymous rollout and verifies the corrected version. The other test uses a local mock API. To check real environments, configure the two keys described below in your trusted CI secret store, then run:
+
+```sh
+node gate.mjs example.json
+```
+
+Pass up to ten contract paths separated by spaces. Output uses one-based file and profile numbers to avoid printing traits and values. Exit 0 means all contracts are ready for review, 2 means at least one mismatch or identical keys, and 1 means a configuration or request failed. Use keys from two distinct environments. Different keys alone cannot prove the environments differ. Run only on trusted code and pin the checkout you review. This command does not approve or deploy a release.
+
+
 ## Try the review dashboard
 
 ```sh
