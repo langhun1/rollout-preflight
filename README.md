@@ -61,3 +61,16 @@ Approval evaluates both environments again. If any relevant result or contract f
 
 For a read-only smoke test, use Flagsmith's [published Quick Start environment key](https://docs.flagsmith.com/getting-started/quick-start) for both environments. Approval requires separate keys.
 
+
+## Check refresh failures with the Node SDK
+
+Run `node --test refresh.test.mjs` after installing dependencies. This loopback test uses a synthetic server key and the pinned Node SDK in local evaluation mode. It makes four explicit refresh attempts with one SDK instance.
+
+| Document endpoint | Refresh callback | Anonymous | Trial | Subscriber |
+| --- | --- | --- | --- | --- |
+| Trial only | OK | Off | On | Off |
+| HTTP 503 | Error | Off | On | Off |
+| Overbroad rollout | OK | On | On | Off |
+| Trial only | OK | Off | On | Off |
+
+The second row still matches the rollout plan because the client retains the earlier document. In a relay migration, check refresh success and a known change in the served document separately from flag decisions. If the relay itself serves an older document with HTTP 200, the client callback alone cannot detect that. The test covers the SDK boundary only. It does not run a relay or test SSE delivery.
