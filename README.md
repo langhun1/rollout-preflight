@@ -4,6 +4,8 @@ Review what a Flagsmith release would change before approving it. Supply a small
 
 [Try the interactive checkout example](https://langhun1.github.io/rollout-preflight/) in your browser. Switch candidates and download the contract without installing anything.
 
+[Download the offline HTML example](https://github.com/langhun1/rollout-preflight/releases/download/v0.2.0/rollout-preflight-demo.html) to run the same walkthrough without a connection. Open the saved HTML in a browser. Both JSON downloads are embedded. To reproduce the file, run `node build-offline.mjs <empty-directory>`.
+
 ## Flagsmith rollout pilot | USD 490
 
 Launching a feature for trial accounts while keeping anonymous visitors and subscribers unchanged? We can turn that release rule into a repeatable CI check.
@@ -74,3 +76,13 @@ Run `node --test refresh.test.mjs` after installing dependencies. This loopback 
 | Trial only | OK | Off | On | Off |
 
 The second row still matches the rollout plan because the client retains the earlier document. In a relay migration, check refresh success and a known change in the served document separately from flag decisions. If the relay itself serves an older document with HTTP 200, the client callback alone cannot detect that. The test covers the SDK boundary only. It does not run a relay or test SSE delivery.
+
+## Optional support
+
+If these examples helped your team, you can support maintenance with a voluntary USDC tip on **Base mainnet** to the project maintainer.
+
+```text
+0x9F861D442dDC3E9e85da7dA6920C13c406F7e2cF
+```
+
+[Check the recipient on BaseScan](https://basescan.org/address/0x9F861D442dDC3E9e85da7dA6920C13c406F7e2cF) and verify the asset against [Circle's USDC contract list](https://developers.circle.com/stablecoins/usdc-contract-addresses). Transfers are public. A tip is optional and does not purchase a pilot, support hours or a license. For implementation work, use the quote link above.
