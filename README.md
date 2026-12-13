@@ -2,6 +2,8 @@
 
 Review what a Flagsmith release would change before approving it. Supply a small contract of synthetic users and expected flag states. The CLI evaluates the same contract against two Flagsmith environments and shows the exact user profiles that would block the release.
 
+[Try the interactive checkout example](https://langhun1.github.io/rollout-preflight/) in your browser. Switch candidates and download the contract without installing anything.
+
 ## Flagsmith rollout pilot | USD 490
 
 Launching a feature for trial accounts while keeping anonymous visitors and subscribers unchanged? We can turn that release rule into a repeatable CI check.

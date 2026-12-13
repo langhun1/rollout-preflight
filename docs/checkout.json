@@ -1,0 +1,28 @@
+{
+  "flag": "checkout_express",
+  "profiles": [
+    {
+      "name": "Anonymous visitors",
+      "expected": "unchanged"
+    },
+    {
+      "name": "Trial customers",
+      "identity": "demo-trial",
+      "traits": {
+        "plan": "trial"
+      },
+      "expected": {
+        "enabled": true,
+        "value": "express"
+      }
+    },
+    {
+      "name": "Returning subscribers",
+      "identity": "demo-subscriber",
+      "traits": {
+        "plan": "subscriber"
+      },
+      "expected": "unchanged"
+    }
+  ]
+}

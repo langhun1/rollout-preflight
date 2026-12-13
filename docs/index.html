@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rollout Preflight | Flagsmith checkout example</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5% 36px;max-width:1100px;background:#f6f7f2;color:#172f29;font:16px/1.5 system-ui,sans-serif}
+nav,header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{padding:22px 0;border-bottom:1px solid #ced7ce}
+nav strong{letter-spacing:-.6px;font-size:20px}
+strong span{background:#164f41;color:#edff93;padding:4px 9px;border-radius:7px;margin-right:8px}
+a{color:#165845;text-underline-offset:4px}
+h1{font-size:clamp(34px,5.2vw,62px);letter-spacing:-.055em;line-height:1.05;margin:16px 0;max-width:680px}
+header{margin:44px 0 28px}
+p{margin:6px 0;color:#465c55}
+small,code{font:600 13px/1.6 monospace;letter-spacing:.05em}
+article{background:white;border:1px solid #d5dfd6;border-radius:18px;overflow:hidden}
+section{padding:20px 24px;background:#173d34;color:white}
+fieldset{display:flex;margin:0;padding:4px;border:0;background:#0c2e27;border-radius:10px}
+button{font:600 14px system-ui;background:transparent;border:0;color:#deeee7;padding:11px 15px;border-radius:7px;cursor:pointer}
+button[aria-pressed=true]{background:#e2fe8c;color:#153b30}
+summary{cursor:pointer}
+#verdict{padding:20px 24px;background:#fff1e8;color:#8a3513;font-weight:650}
+#verdict.good{background:#e8f7d5;color:#245329}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr 1.6fr;align-items:center;gap:8px;padding:19px 24px;border-bottom:1px solid #edf0ec}
+.labels{font-size:13px;color:#587067;padding-block:12px}
+.bad{color:#ad3815}
+.ok{color:#236a4d}
+footer{margin:25px 0}
+details{padding:18px 0;border-top:1px solid #ced7ce}
+pre{overflow:auto;background:white;padding:14px}
+@media(max-width:650px){
+header{margin:26px 0 18px}
+.row{grid-template-columns:1fr 1fr;padding:14px 16px;font-size:14px}
+.row b,.row span:last-child{grid-column:1/-1}
+.labels{display:none}
+.row span:nth-child(2):before{content:'Before '}
+.row span:nth-child(3):before{content:'After '}
+section,#verdict{padding:16px}
+button{padding:10px}
+}
+</style>
+<nav><strong><span aria-hidden="true">&#10003;</span>Rollout Preflight</strong><a href="https://github.com/langhun1/rollout-preflight">View source &nearr;</a></nav>
+<header><div><small>FLAGSMITH / INTERACTIVE EXAMPLE</small>
+<h1>Who gets express checkout?</h1>
+<p>Only trial customers should see it. Switch candidates to check who else gets access.</p></div></header>
+<article>
+<section><code>checkout_express</code><fieldset aria-label="Candidate release">
+<button id="drift" aria-pressed="true">First attempt</button>
+<button id="fixed" aria-pressed="false">Trial only</button></fieldset></section>
+<div id="verdict" role="status">Loading SDK results...</div>
+<div class="row labels"><div>Customer profile</div><div>Baseline</div><div>Candidate</div><div>Check</div></div>
+<div id="rows"></div>
+</article>
+<footer><a href="checkout.json" download>Download example contract &darr;</a>
+<a href="https://github.com/langhun1/rollout-preflight#flagsmith-rollout-pilot--usd-490">CI setup &amp; pilot pricing &nearr;</a></footer>
+<details><summary>Reproduce these results locally</summary>
+<p>These snapshots were evaluated with the Flagsmith Node SDK using synthetic profiles. The page switches between saved results. It never connects to your environment.</p>
+<pre>git clone https://github.com/langhun1/rollout-preflight.git
+cd rollout-preflight
+npm ci
+node generate-demo.mjs
+node --test gate.test.mjs</pre>
+<a href="results.json">Inspect the raw results</a></details>
+<script type="module">
+const byId=id=>document.getElementById(id)
+const verdict=byId('verdict')
+try {
+ const data=await (await fetch('results.json')).json()
+ const render=key=>{
+   const report=data[key], pass=report.status==='ready for review'
+   for(const id of ['drift','fixed']) byId(id).setAttribute('aria-pressed',String(id===key))
+   verdict.classList.toggle('good',pass)
+   verdict.textContent=pass?'Ready for review. All three profiles match the release plan.':'Blocked. Anonymous visitors would also get express checkout.'
+   byId('rows').replaceChildren(...report.rows.map(row=>{
+     const line=document.createElement('div')
+     line.className='row'
+     for(const [i,value] of [row.name,row.before.enabled?'On':'Off',row.after.enabled?'On':'Off',row.issue||'Pass'].entries()){
+       const cell=document.createElement(i?'span':'b')
+       cell.textContent=value
+       if(i===3)cell.className=row.issue?'bad':'ok'
+       line.append(cell)
+     }
+     return line
+   }))
+ }
+ for(const id of ['drift','fixed'])byId(id).onclick=()=>render(id)
+ render('drift')
+} catch {verdict.textContent='Results unavailable. Reload or run the local example below.'}
+</script>
+</html>

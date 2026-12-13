@@ -1,0 +1,96 @@
+{
+  "drift": {
+    "status": "blocked",
+    "rows": [
+      {
+        "name": "Anonymous visitors",
+        "before": {
+          "enabled": false,
+          "value": null
+        },
+        "after": {
+          "enabled": true,
+          "value": "express"
+        },
+        "expected": "unchanged",
+        "issue": "Protected profile changed"
+      },
+      {
+        "name": "Trial customers",
+        "before": {
+          "enabled": false,
+          "value": null
+        },
+        "after": {
+          "enabled": true,
+          "value": "express"
+        },
+        "expected": {
+          "enabled": true,
+          "value": "express"
+        },
+        "issue": null
+      },
+      {
+        "name": "Returning subscribers",
+        "before": {
+          "enabled": false,
+          "value": null
+        },
+        "after": {
+          "enabled": false,
+          "value": null
+        },
+        "expected": "unchanged",
+        "issue": null
+      }
+    ]
+  },
+  "fixed": {
+    "status": "ready for review",
+    "rows": [
+      {
+        "name": "Anonymous visitors",
+        "before": {
+          "enabled": false,
+          "value": null
+        },
+        "after": {
+          "enabled": false,
+          "value": null
+        },
+        "expected": "unchanged",
+        "issue": null
+      },
+      {
+        "name": "Trial customers",
+        "before": {
+          "enabled": false,
+          "value": null
+        },
+        "after": {
+          "enabled": true,
+          "value": "express"
+        },
+        "expected": {
+          "enabled": true,
+          "value": "express"
+        },
+        "issue": null
+      },
+      {
+        "name": "Returning subscribers",
+        "before": {
+          "enabled": false,
+          "value": null
+        },
+        "after": {
+          "enabled": false,
+          "value": null
+        },
+        "expected": "unchanged",
+        "issue": null
+      }
+    ]
+  }
+}
